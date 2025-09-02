@@ -6,6 +6,20 @@
   <title>Para Ti 💌</title>
   <link rel="stylesheet" href="estilos.css">
   <style>
+    @keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.bienvenida {
+  animation: aparecer 1.5s ease-in-out;
+}
     #video,
     .seccion-imagen-texto,
     .seccion,
@@ -30,11 +44,22 @@
       text-align: center;
     }
     .opciones button {
-      margin: 10px;
-      padding: 10px 20px;
-      font-size: 18px;
-      cursor: pointer;
-    }
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.4s ease; /* Suaviza el movimiento */
+  position: relative; /* Por defecto relativo, se cambia dinámicamente */
+  z-index: 2;
+}
+
+    .fade {
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+}
+.fade.active {
+  opacity: 1;
+}
   </style>
 </head>
 <body>
@@ -99,7 +124,9 @@
 
   <div class="seccion-imagen-texto" id="seccion7">
     <img src="foto7.jpeg" class="imagen-fondo">
-    <div class="mensaje-encima">Un año juntos... lo que pensamos que no duraría 2 meses, sin embargo, seguimos con la chispa del primer día. Seguimos siendo esos dos que ríen, lloran, sueñan, se pelean, se buscan... esos dos que a pesar de todo, siguen eligiéndose. Un año después, seguimos siendo tu y yo, con más historia, más amor y más ganas de seguir escribiendo capítulos juntos.</div>
+    <div class="mensaje-encima">
+  <span id="textoSeccion7"></span>
+</div>
     <div class="boton esquina-izquierda" onclick="mostrarSeccion('seccion6')">💭 Recordar</div>
     <div class="boton esquina-derecha" onclick="mostrarSeccion('seccion8')">📖 Qué loco la verdad</div>
   </div>
@@ -138,39 +165,74 @@
 
   <!-- Scripts -->
   <script>
-    function mostrarSeccion(id) {
-      const secciones = [
-        'inicio', 'video',
-        'seccion2', 'seccion3', 'seccion4', 'seccion5', 'seccion6',
-        'seccion7', 'seccion8', 'seccion9', 'seccion-final'
-      ];
-      secciones.forEach(sec => {
-        const el = document.getElementById(sec);
-        if (el) el.style.display = (sec === id) ? 'block' : 'none';
-      });
-    }
+  const mensaje = "Un año juntos... lo que pensamos que no duraría 2 meses, sin embargo, seguimos con la chispa del primer día. Seguimos siendo esos dos que ríen, lloran, sueñan, se pelean, se buscan... esos dos que a pesar de todo, siguen eligiéndose. Un año después, seguimos siendo tú y yo, con más historia, más amor y más ganas de seguir escribiendo capítulos juntos.";
+  let i = 0;
+  const velocidad = 35;
 
-    function mostrarPregunta() {
-      document.getElementById("modalPregunta").style.display = "flex";
+  function escribirTexto() {
+    if (i < mensaje.length) {
+      document.getElementById("textoSeccion7").innerHTML += mensaje.charAt(i);
+      i++;
+      setTimeout(escribirTexto, velocidad);
     }
+  }
 
-    function moverBoton() {
-      const botonNo = document.getElementById("botonNo");
-      const maxX = window.innerWidth - 120;
-      const maxY = window.innerHeight - 60;
-      const randomX = Math.floor(Math.random() * maxX);
-      const randomY = Math.floor(Math.random() * maxY);
-      botonNo.style.position = "absolute";
-      botonNo.style.left = randomX + "px";
-      botonNo.style.top = randomY + "px";
-    }
+  function mostrarSeccion(id) {
+    const secciones = [
+      'inicio', 'video',
+      'seccion2', 'seccion3', 'seccion4', 'seccion5', 'seccion6',
+      'seccion7', 'seccion8', 'seccion9', 'seccion-final'
+    ];
+    secciones.forEach(sec => {
+      const el = document.getElementById(sec);
+      if (el) el.style.display = (sec === id) ? 'block' : 'none';
+    });
 
-    function aceptarPropuesta() {
-      document.getElementById("modalPregunta").style.display = "none";
-      mostrarSeccion('seccion-final');
+    if (id === 'seccion7') {
+      i = 0;
+      document.getElementById("textoSeccion7").innerHTML = "";
+      escribirTexto();
     }
-  </script>
+  }
+
+  function mostrarPregunta() {
+    document.getElementById("modalPregunta").style.display = "flex";
+  }
+
+  function aceptarPropuesta() {
+    document.getElementById("modalPregunta").style.display = "none";
+    mostrarSeccion('seccion-final');
+    lanzarCorazones();
+  }
+
+  function lanzarCorazones() {
+    for (let i = 0; i < 30; i++) {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.top = "100vh";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 4000);
+    }
+  }
+
+  function moverBoton() {
+    const botonNo = document.getElementById("botonNo");
+    const maxX = window.innerWidth - botonNo.offsetWidth;
+    const maxY = window.innerHeight - botonNo.offsetHeight;
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    botonNo.style.position = "absolute";
+    botonNo.style.left = `${randomX}px`;
+    botonNo.style.top = `${randomY}px`;
+  }
+</script>
 
 </body>
 </html>
+
 
